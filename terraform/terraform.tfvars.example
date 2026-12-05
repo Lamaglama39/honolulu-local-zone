@@ -1,0 +1,6 @@
+hosted_zone_name    = "example.com"
+domain_name         = "aloha.example.com"
+direct_access_cidrs = ["203.0.113.10/32"]
+
+# ホノルルLocal Zoneで容量不足(InsufficientInstanceCapacity)になる場合はインスタンスタイプを変える
+# instance_type = "t3.xlarge"

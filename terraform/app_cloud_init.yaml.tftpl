@@ -1,0 +1,22 @@
+#cloud-config
+write_files:
+  - path: /opt/aloha/aloha.py
+    encoding: b64
+    content: ${app}
+  - path: /etc/systemd/system/aloha.service
+    content: |
+      [Unit]
+      Description=Aloha server
+      Wants=network-online.target
+      After=network-online.target
+
+      [Service]
+      ExecStart=/usr/bin/python3 /opt/aloha/aloha.py
+      DynamicUser=yes
+      Restart=always
+
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable --now aloha.service
